@@ -1,5 +1,14 @@
 package Bot;
 
+import Bot.Commands.Client.ListClients;
+import Bot.Commands.Client.AddClient;
+import Bot.Commands.Client.DeleteClient;
+import Bot.Commands.Client.GetClient;
+import Bot.Commands.Client.SearchClientByAddress;
+import Bot.Commands.Client.SearchClientByEmail;
+import Bot.Commands.Client.SearchClientByFullName;
+import Bot.Commands.Client.SearchClientByPhone;
+import Bot.Commands.Client.UpdateClient;
 import Bot.Commands.ICommandHandler;
 import Bot.Security.BotAuthorization;
 import Infrastructure.InMemoryClientRepository;
@@ -20,6 +29,16 @@ public class Main {
     public static List<ICommandHandler> createCommands(ClientService clientService, ProjectService projectService,
                                                        TaskService taskService, BotAuthorization authorization) {
         List<ICommandHandler> commands = new ArrayList<>();
+
+        commands.add(new ListClients(clientService));
+        commands.add(new AddClient(clientService));
+        commands.add(new UpdateClient(clientService));
+        commands.add(new GetClient(clientService));
+        commands.add(new DeleteClient(clientService));
+        commands.add(new SearchClientByAddress(clientService));
+        commands.add(new SearchClientByFullName(clientService));
+        commands.add(new SearchClientByPhone(clientService));
+        commands.add(new SearchClientByEmail(clientService));
 
         return commands;
     }
