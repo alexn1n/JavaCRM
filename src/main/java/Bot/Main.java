@@ -9,6 +9,12 @@ import Bot.Commands.Client.SearchClientByEmail;
 import Bot.Commands.Client.SearchClientByFullName;
 import Bot.Commands.Client.SearchClientByPhone;
 import Bot.Commands.Client.UpdateClient;
+import Bot.Commands.Projects.CreateProject;
+import Bot.Commands.Projects.DeleteProject;
+import Bot.Commands.Projects.GetProject;
+import Bot.Commands.Projects.ListProjects;
+import Bot.Commands.Projects.UpdateProject;
+import Bot.Commands.Projects.UpdateStatus;
 import Bot.Commands.ICommandHandler;
 import Bot.Security.BotAuthorization;
 import Infrastructure.InMemoryClientRepository;
@@ -39,6 +45,12 @@ public class Main {
         commands.add(new SearchClientByFullName(clientService));
         commands.add(new SearchClientByPhone(clientService));
         commands.add(new SearchClientByEmail(clientService));
+        commands.add(new CreateProject(projectService, clientService));
+        commands.add(new UpdateProject(projectService));
+        commands.add(new UpdateStatus(projectService));
+        commands.add(new GetProject(projectService));
+        commands.add(new ListProjects(projectService));
+        commands.add(new DeleteProject(projectService));
 
         return commands;
     }
