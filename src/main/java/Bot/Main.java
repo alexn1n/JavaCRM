@@ -15,6 +15,12 @@ import Bot.Commands.Projects.GetProject;
 import Bot.Commands.Projects.ListProjects;
 import Bot.Commands.Projects.UpdateProject;
 import Bot.Commands.Projects.UpdateStatus;
+import Bot.Commands.Task.AddTask;
+import Bot.Commands.Task.AssignTask;
+import Bot.Commands.Task.ChangeTaskStatus;
+import Bot.Commands.Task.DeleteTask;
+import Bot.Commands.Task.ListTasks;
+import Bot.Commands.Task.UpdateTask;
 import Bot.Commands.ICommandHandler;
 import Bot.Security.BotAuthorization;
 import Infrastructure.InMemoryClientRepository;
@@ -51,6 +57,12 @@ public class Main {
         commands.add(new GetProject(projectService));
         commands.add(new ListProjects(projectService));
         commands.add(new DeleteProject(projectService));
+        commands.add(new AddTask(taskService));
+        commands.add(new AssignTask(taskService));
+        commands.add(new DeleteTask(taskService));
+        commands.add(new UpdateTask(taskService));
+        commands.add(new ListTasks(taskService));
+        commands.add(new ChangeTaskStatus(taskService));
 
         return commands;
     }
