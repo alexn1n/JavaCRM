@@ -19,6 +19,9 @@ import Bot.Commands.Task.AddTask;
 import Bot.Commands.Task.AssignTask;
 import Bot.Commands.Task.ChangeTaskStatus;
 import Bot.Commands.Task.DeleteTask;
+import Bot.Commands.Tracking.GetMyTasks;
+import Bot.Commands.Tracking.GetOverdueTasks;
+import Bot.Commands.Tracking.GetProjectProgress;
 import Bot.Commands.Task.ListTasks;
 import Bot.Commands.Task.UpdateTask;
 import Bot.Commands.ICommandHandler;
@@ -63,6 +66,9 @@ public class Main {
         commands.add(new UpdateTask(taskService));
         commands.add(new ListTasks(taskService));
         commands.add(new ChangeTaskStatus(taskService));
+        commands.add(new GetProjectProgress(taskService));
+        commands.add(new GetOverdueTasks(taskService));
+        commands.add(new GetMyTasks(taskService));
 
         return commands;
     }
