@@ -1,6 +1,11 @@
 package Bot;
 
 import Bot.Commands.Client.ListClients;
+import Bot.Commands.Admin.AddUser;
+import Bot.Commands.Admin.AddAdmin;
+import Bot.Commands.Admin.DeleteUser;
+import Bot.Commands.Admin.DeleteAdmin;
+import Bot.Commands.Admin.ListUsers;
 import Bot.Commands.Client.AddClient;
 import Bot.Commands.Client.DeleteClient;
 import Bot.Commands.Client.GetClient;
@@ -25,6 +30,8 @@ import Bot.Commands.Tracking.GetProjectProgress;
 import Bot.Commands.Task.ListTasks;
 import Bot.Commands.Task.UpdateTask;
 import Bot.Commands.ICommandHandler;
+import Bot.Commands.HelpCommand;
+import Bot.Commands.StartCommand;
 import Bot.Security.BotAuthorization;
 import Infrastructure.InMemoryClientRepository;
 import Infrastructure.InMemoryProjectRepository;
@@ -69,6 +76,13 @@ public class Main {
         commands.add(new GetProjectProgress(taskService));
         commands.add(new GetOverdueTasks(taskService));
         commands.add(new GetMyTasks(taskService));
+        commands.add(new AddUser(authorization));
+        commands.add(new AddAdmin(authorization));
+        commands.add(new DeleteUser(authorization));
+        commands.add(new DeleteAdmin(authorization));
+        commands.add(new ListUsers(authorization));
+        commands.add(new HelpCommand(List.copyOf(commands), authorization));
+        commands.add(new StartCommand(List.copyOf(commands), authorization));
 
         return commands;
     }
