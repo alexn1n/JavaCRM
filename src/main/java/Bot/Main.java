@@ -36,6 +36,10 @@ import Bot.Security.BotAuthorization;
 import Infrastructure.InMemoryClientRepository;
 import Infrastructure.InMemoryProjectRepository;
 import Infrastructure.InMemoryTaskRepository;
+import Infrastructure.database;
+import Infrastructure.PostgresClientRepository;
+import Infrastructure.PostgresProjectRepository;
+import Infrastructure.PostgresTaskRepository;
 import Services.ClientService;
 import Services.ProjectService;
 import Services.TaskService;
@@ -100,9 +104,23 @@ public class Main {
             throw new IllegalStateException("Не задана переменная окружения BOT_TOKEN");
         }
 
-        IClientRepository clientRepository = new InMemoryClientRepository();
-        IProjectRepository projectRepository = new InMemoryProjectRepository();
-        ITaskRepository taskRepository = new InMemoryTaskRepository();
+        String dbType = System.getenv("DB_TYPE");
+
+        IClientRepository clientRepository;
+        IProjectRepository projectRepository;
+        ITaskRepository taskRepository;
+
+        if ("memory".equalsIgnoreCase(dbType)) {
+            clientRepository = new InMemoryClientRepository();
+            projectRepository = new InMemoryProjectRepository();
+            taskRepository = new InMemoryTaskRepository();
+        } else {
+            database db = new database();
+            db.initialize();
+            clientRepository = new PostgresClientRepository(db);
+            projectRepository = new PostgresProjectRepository(db);
+            taskRepository = new PostgresTaskRepository(db);
+        }
         ClientService clientService = new ClientService(clientRepository);
         ProjectService projectService = new ProjectService(projectRepository);
         TaskService taskService = new TaskService(taskRepository, projectService);
