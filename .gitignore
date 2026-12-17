@@ -31,3 +31,8 @@ bin/
 .env
 .idea/
 target/
+# SQLite
+javacrm.db
+javacrm.db-journal
+javacrm.db-wal
+javacrm.db-shm

@@ -37,9 +37,9 @@ import Infrastructure.InMemoryClientRepository;
 import Infrastructure.InMemoryProjectRepository;
 import Infrastructure.InMemoryTaskRepository;
 import Infrastructure.database;
-import Infrastructure.PostgresClientRepository;
-import Infrastructure.PostgresProjectRepository;
-import Infrastructure.PostgresTaskRepository;
+import Infrastructure.JdbcClientRepository;
+import Infrastructure.JdbcProjectRepository;
+import Infrastructure.JdbcTaskRepository;
 import Services.ClientService;
 import Services.ProjectService;
 import Services.TaskService;
@@ -47,6 +47,8 @@ import Domain.IClientRepository;
 import Domain.IProjectRepository;
 import Domain.ITaskRepository;
 import org.telegram.telegrambots.longpolling.TelegramBotsLongPollingApplication;
+import Infrastructure.Idatabase;
+import Infrastructure.SQLiteDatabase;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -103,7 +105,6 @@ public class Main {
         if (botToken == null || botToken.isBlank()) {
             throw new IllegalStateException("Не задана переменная окружения BOT_TOKEN");
         }
-
         String dbType = System.getenv("DB_TYPE");
 
         IClientRepository clientRepository;
@@ -111,15 +112,36 @@ public class Main {
         ITaskRepository taskRepository;
 
         if ("memory".equalsIgnoreCase(dbType)) {
+
             clientRepository = new InMemoryClientRepository();
             projectRepository = new InMemoryProjectRepository();
             taskRepository = new InMemoryTaskRepository();
+
         } else {
-            database db = new database();
+
+            Idatabase db;
+
+            if ("sqlite".equalsIgnoreCase(dbType)) {
+                db = new SQLiteDatabase();
+                System.out.println("Используется SQLite");
+
+            } else if (dbType == null
+                    || "postgres".equalsIgnoreCase(dbType)) {
+
+                db = new database();
+                System.out.println("Используется PostgreSQL");
+
+            } else {
+                throw new IllegalArgumentException(
+                        "Неизвестный тип базы данных: " + dbType
+                );
+            }
+
             db.initialize();
-            clientRepository = new PostgresClientRepository(db);
-            projectRepository = new PostgresProjectRepository(db);
-            taskRepository = new PostgresTaskRepository(db);
+
+            clientRepository = new JdbcClientRepository(db);
+            projectRepository = new JdbcProjectRepository(db);
+            taskRepository = new JdbcTaskRepository(db);
         }
         ClientService clientService = new ClientService(clientRepository);
         ProjectService projectService = new ProjectService(projectRepository);

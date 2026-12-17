@@ -7,9 +7,9 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-public class PostgresClientRepository implements IClientRepository{
-    private final database db;
-    public PostgresClientRepository(database db){
+public class JdbcClientRepository implements IClientRepository{
+    private final Idatabase db;
+    public JdbcClientRepository(Idatabase db){
         this.db = db;
     }
 

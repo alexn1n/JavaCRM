@@ -8,13 +8,12 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.time.LocalDate;
 
-public class PostgresTaskRepository implements ITaskRepository {
+public class JdbcTaskRepository implements ITaskRepository {
 
-    private final database db;
+    private final Idatabase db;
 
-    public PostgresTaskRepository(database db) {
+    public JdbcTaskRepository(Idatabase db) {
         this.db = db;
     }
 
@@ -33,7 +32,7 @@ public class PostgresTaskRepository implements ITaskRepository {
                 );
                 task.setStatus(TaskStatus.valueOf(result.getString("status")));
                 task.setAssignee(result.getString("assignee"));
-                task.setDueDate(result.getObject("due_date", LocalDate.class));
+                task.setDueDate(db.getDate(result, "due_date"));
                 tasks.add(task);
             }
         } catch (SQLException e) {
@@ -57,7 +56,7 @@ public class PostgresTaskRepository implements ITaskRepository {
                     );
                     task.setStatus(TaskStatus.valueOf(result.getString("status")));
                     task.setAssignee(result.getString("assignee"));
-                    task.setDueDate(result.getObject("due_date", LocalDate.class));
+                    task.setDueDate(db.getDate(result, "due_date"));
                     return task;
                 }
             }
@@ -76,7 +75,7 @@ public class PostgresTaskRepository implements ITaskRepository {
             statement.setString(2, task.getTitle());
             statement.setString(3, task.getStatus().name());
             statement.setString(4, task.getAssignee());
-            statement.setObject(5, task.getDueDate());
+            db.setDate(statement, 5, task.getDueDate());
             try (ResultSet result = statement.executeQuery()) {
                 if (result.next()) {
                     task.setId(result.getLong("id"));
@@ -96,7 +95,7 @@ public class PostgresTaskRepository implements ITaskRepository {
             statement.setString(2, task.getTitle());
             statement.setString(3, task.getStatus().name());
             statement.setString(4, task.getAssignee());
-            statement.setObject(5, task.getDueDate());
+            db.setDate(statement, 5, task.getDueDate());
             statement.setLong(6, task.getId());
             statement.executeUpdate();
         } catch (SQLException e) {

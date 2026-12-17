@@ -74,12 +74,21 @@ public class CrmBot extends DefaultLongPollingUpdateConsumer {
                     .text("У вашей роли нет доступа к этой команде.")
                     .build();
         } else {
-            response = handler != null
-                    ? handler.handle(message)
-                    : SendMessage.builder()
-                            .chatId(message.getChatId())
-                            .text("Неизвестная команда. Напишите /help")
-                            .build();
+            try {
+                response = handler != null
+                        ? handler.handle(message)
+                        : SendMessage.builder()
+                        .chatId(message.getChatId())
+                        .text("Неизвестная команда. Напишите /help")
+                        .build();
+            } catch (Exception | LinkageError e) {
+                e.printStackTrace();
+
+                response = SendMessage.builder()
+                        .chatId(message.getChatId())
+                        .text("Произошла ошибка при выполнении команды.")
+                        .build();
+            }
         }
 
         execute(response);
